@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { FaLinkedin, FaGithub, FaEnvelope, FaPhone } from 'react-icons/fa'
 import { HiArrowDown } from 'react-icons/hi'
+import ToptalBadge from './ToptalBadge'
 
 export default function Hero() {
   return (
@@ -47,6 +48,15 @@ export default function Hero() {
             >
               Machine Learning Engineer
             </motion.p>
+            
+            <motion.div
+              className="flex justify-center mb-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.7 }}
+            >
+              <ToptalBadge />
+            </motion.div>
             
             <motion.div
               className="flex justify-center space-x-6 mb-12"
