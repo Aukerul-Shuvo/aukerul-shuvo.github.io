@@ -1,53 +1,140 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa'
+import { FaGithub } from 'react-icons/fa'
 
-const projects = [
+type Project = {
+  name: string
+  technologies: string[]
+  points: string[]
+  link?: string
+}
+
+const recentProjects: Project[] = [
   {
-    name: 'LEADRS Probable Case Narrative Generation and Review Tool',
-    technologies: ['Python', 'Flask', 'Large Language Models (LLMs)'],
-    description: 'In the LEADRS project, my key contribution was enhancing the system\'s DUI/DWI case handling efficiency for Texas law enforcement. I developed an AI-driven tool for generating and reviewing probable cause narratives, which significantly eased the report writing workload. This tool, empowered by LLM technology, produces precise, legally sound narratives tailored to specific cases, marking a notable advancement in AI\'s application in legal reporting and law enforcement.',
-    responsibility: 'As a Machine Learning Engineer, I spearheaded the development of an innovative feature for the LEADRS project, focusing on the generation and review of probable cause narratives using LLMs. My role involved integrating this feature with the existing LEADRS system through Flask APIs, leveraging LLMs for generating contextually accurate and legally compliant narratives. Additionally, I created a review tool for ensuring narrative accuracy and relevance, with a keen focus on legal and ethical data handling.'
+    name: 'Real-time Voice AI for Language Assessment',
+    technologies: ['Python', 'FastAPI', 'OpenAI Realtime API', 'LiveKit', 'Amazon Bedrock', 'AWS ECS', 'RDS', 'SQS'],
+    points: [
+      'Built a voice agent that interviews candidates and scores their speaking on the CEFR scale.',
+      'Took it from PoC to production on AWS, with LiveKit for real-time audio.',
+      'Runs about 8,000 sessions a month, with capacity for 600 concurrent sessions (load-tested).',
+      'Fleet-aware admission control cut p90 time to first audio from 397 s to 5.6 s at 300 concurrent.',
+      'Made a second, Bedrock-based speaking API 5.5x faster to first audio with hedged LLM calls.'
+    ]
   },
   {
-    name: 'Maruboshi OM Keyword Generation',
-    technologies: ['Python', 'Flask', 'BeautifulSoup', 'Azure Open AI'],
-    description: 'The Maruboshi OM project is a keyword generation service for OM manuals in 21 different languages. Each OM manual consists of over 1600 pages, and our AI system efficiently generates keywords for each page to enhance car companies\' SEO efforts. With our system, complete OM manuals can be processed within 2 minutes, providing quick and valuable insights for search engine optimization.',
-    responsibility: 'As an ML Engineer, I developed Flask APIs for Maruboshi OM, enabling multilingual keyword generation to optimize car companies\' SEO. Using BeautifulSoup and OpenAI LLM Models, I efficiently extracted meaningful content from each page, enhancing keyword extraction capabilities. Efficient data processing was ensured through batch processing, file handling, language detection, and Flask-CORS integration for secure data transmission across platforms.'
+    name: 'AI Agent Platform for Accounting Firms',
+    technologies: ['Claude Code', 'Claude Agent SDK', 'MCP', 'Docker', 'Kubernetes', 'TypeScript'],
+    points: [
+      'Leading the move of a tax-prep Claude Code agent fleet from Mac minis to Kubernetes.',
+      'Built the worker image, graceful shutdown, job-claim filters and pod failover for the fleet.',
+      'Ran the qualifier, preparer and reviewer agents end to end from containers against production.',
+      'Set up a Claude Agent SDK server with custom skills, tools and a Google Drive MCP server.',
+      'Audited an LLM agent system for prompt injection and data-integrity risks, and reported 56 issues.'
+    ]
   },
   {
-    name: 'MediLynq',
-    technologies: ['Python', 'PyTorch', 'PyEDFlib', 'Machine Learning', 'MongoDB', 'React', 'Node', 'AWS'],
-    description: 'MediLynq is a comprehensive Holter device management project that streamlines the delivery of these devices to healthcare institutions and patients. A crucial aspect of this project was analyzing the received Holter data (in EDF format), for which we employed advanced AI algorithms. The outcome of this analysis was translated into detailed and insightful ECG reports, providing critical health information to medical professionals and contributing to better patient care.',
-    responsibility: 'In this project, I was involved in managing Holter devices, which are typically delivered to hospitals and patients. Key responsibilities included analyzing Holter data (in EDF format) using AI algorithms to generate insightful ECG reports.'
+    name: 'Explainable Multi-Agent Reinforcement Learning (research collaboration)',
+    technologies: ['Python', 'PyTorch', 'MADDPG', 'MAPPO', 'PettingZoo', 'Cytoscape.js'],
+    points: [
+      'Extending the xSRL explanation framework (arXiv 2412.19311) from single-agent to multi-agent RL.',
+      'Used goal-alignment attention to show which teammates drive each agent\'s decisions.',
+      'Added CraftWorld and MPE Simple Spread environments, and built an interactive explanation viewer.',
+      'Built an LLM question-answering benchmark to test how useful the explanations are.'
+    ]
   },
   {
-    name: 'DIGITAL INFLUENCER',
-    technologies: ['NLP', 'GPT-2', 'Python', 'Generative AI', 'Deep Learning', 'React'],
-    description: 'The Digital Influencer project harnessed the capabilities of Natural Language Processing (NLP), Generative AI, and GPT-2 to simulate human-like interactions on Twitter. It was designed to generate tweets reflecting current events, complete with relevant mentions, hashtags, numerical facts, emoticons and links. This project essentially aimed to automate the creation of engaging, topical, and contextually relevant social media content, enabling greater reach and interaction in the digital space.',
-    responsibility: 'As an ML Engineer in this project, my tasks involved using Natural Language Processing and Generative AI techniques, particularly the GPT-2 model, to create a system capable of generating human-like tweet posts. These posts included mentions, hashtags, numerical facts, and links pertinent to recent events.'
-  },
-  {
-    name: 'E-KYC (ELECTRONIC KNOW YOUR CUSTOMER)',
-    technologies: ['TensorFlow', 'Keras', 'OpenCV', 'Tesseract', 'YOLOv5', 'Flask', 'React'],
-    description: 'The e-KYC project, an online onboarding system for AB Bank, aimed to simplify and digitize the process of account creation. It offers a paperless registration process where users can verify their identity through automated procedures such as face verification and National Identification (NID) information verification.',
-    responsibility: 'As an ML Engineer, my responsibilities included building REST APIs via Flask to serve deep learning model services (including Face Recognition, Verification, and NID Parsing OCR) to the client application. My role also involved improving the performance of these deep learning models.'
-  },
-  {
-    name: 'DATA ANALYSIS AS A SERVICE IN RETAIL INDUSTRY',
-    technologies: ['Python', 'Jupyter Notebook', 'Metabase', 'MySQL'],
-    description: 'This project entailed offering Data Analysis as a Service (DAAS) for the retail industry. The work revolved around conducting various levels of analysis - Descriptive, Diagnostic, Predictive, and Prescriptive - on a retail industry dataset with over 550,000 records. The objective was to identify actionable insights to enhance efficiency and profitability in the retail sector.',
-    responsibility: 'In the capacity of a Data Analyst, I executed Descriptive, Diagnostic, Predictive, and Prescriptive analytics on a dataset comprising 550K records in the retail sector.',
-    link: 'https://github.com/Aukerul-Shuvo/DAAS_Retail'
-  },
-  {
-    name: 'SENSE-23',
-    technologies: ['Python', 'JavaScript', 'React', 'Yolov5', 'Deep Learning', 'AI'],
-    description: 'The Sense-23 project served as a full-stack solution for product identification, enabling automation and precision in object recognition. My contributions as an ML Engineer included the development of an Image Generating Tool, Image Annotation Tool, and an Object Recognition model based on Machine Learning, harnessing techniques from Deep Learning and Computer Vision. This suite of tools and applications significantly enhanced product identification processes and accuracy.',
-    responsibility: 'As an ML Engineer, I worked on a comprehensive solution for product identification that included the development of an Image Generating Tool, an Image Annotation Tool, and a Machine Learning Object Recognition model.'
+    name: 'BD-AgriKG: Knowledge Graph and Bilingual Text2Cypher Benchmark',
+    technologies: ['Python', 'Neo4j', 'Cypher', 'LLMs'],
+    points: [
+      'Built a knowledge graph of crop suitability and productivity from 5 government data sources for all 64 districts of Bangladesh.',
+      'Wrote a 460-question English and Bangla Text2Cypher benchmark and evaluated 7 LLMs on it.',
+      'Accepted at NORA 2026, a workshop at AACL-IJCNLP 2026.'
+    ],
+    link: 'https://github.com/Aukerul-Shuvo/BD-AgriKG'
   }
 ]
+
+const earlierProjects: Project[] = [
+  {
+    name: 'Legal Case Narrative Generation and Review',
+    technologies: ['Python', 'Flask', 'LLMs'],
+    points: [
+      'Built an LLM tool for a legal-tech product that drafts case narratives from case details and reviews them for accuracy.',
+      'Served it to the existing product through Flask APIs.'
+    ]
+  },
+  {
+    name: 'Multilingual Keyword Generation for Car Manuals',
+    technologies: ['Python', 'Flask', 'BeautifulSoup', 'Azure OpenAI'],
+    points: [
+      'Generated SEO keywords for every page of 1,600-page owner manuals in 21 languages.',
+      'Batch processing and language detection brought a full manual under 2 minutes.'
+    ]
+  },
+  {
+    name: 'e-KYC for a Local Bank',
+    technologies: ['TensorFlow', 'Keras', 'YOLOv5', 'OpenCV', 'Tesseract', 'Flask'],
+    points: [
+      'Built face verification and national ID OCR for paperless account opening.',
+      'Served the models through Flask REST APIs and improved their accuracy and speed.'
+    ]
+  },
+  {
+    name: 'Holter ECG Analysis',
+    technologies: ['Python', 'PyTorch', 'PyEDFlib', 'MongoDB', 'AWS'],
+    points: [
+      'Analysed Holter recordings in EDF format with ML models and turned the results into ECG reports for doctors.'
+    ]
+  }
+]
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  return (
+    <motion.div
+      className="card group"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.5 }}
+      whileHover={{ scale: 1.02, y: -5 }}
+    >
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <h3 className="text-xl font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
+          {project.name}
+        </h3>
+        {project.link && (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.name} on GitHub`}
+            className="text-gray-400 hover:text-blue-400 transition-colors shrink-0 mt-1"
+          >
+            <FaGithub size={20} />
+          </a>
+        )}
+      </div>
+
+      <div className="flex flex-wrap gap-2 mb-4">
+        {project.technologies.map((tech) => (
+          <span
+            key={tech}
+            className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs border border-blue-500/30"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <ul className="list-disc list-outside pl-5 space-y-2 text-gray-300">
+        {project.points.map((point, i) => (
+          <li key={i}>{point}</li>
+        ))}
+      </ul>
+    </motion.div>
+  )
+}
 
 export default function Projects() {
   return (
@@ -61,58 +148,19 @@ export default function Projects() {
         <h2 className="text-4xl font-bold mb-12 gradient-text text-center">
           Projects
         </h2>
+        <h3 className="text-2xl font-semibold text-gray-200 mb-6">Recent Projects and Research</h3>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-14">
+          {recentProjects.map((project, index) => (
+            <ProjectCard key={project.name} project={project} index={index} />
+          ))}
+        </div>
+        <h3 className="text-2xl font-semibold text-gray-200 mb-6">Earlier Work at Brain Station 23</h3>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              className="card group"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ scale: 1.02, y: -5 }}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <h3 className="text-2xl font-semibold text-blue-400 group-hover:text-blue-300 transition-colors">
-                  {project.name}
-                </h3>
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-gray-400 hover:text-blue-400 transition-colors"
-                  >
-                    <FaGithub size={20} />
-                  </a>
-                )}
-              </div>
-              
-              <div className="flex flex-wrap gap-2 mb-4">
-                {project.technologies.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs border border-blue-500/30"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-              
-              <div className="mb-4">
-                <h4 className="text-sm font-semibold text-purple-400 mb-2">Technical Responsibility:</h4>
-                <p className="text-sm text-gray-400 leading-relaxed">{project.responsibility}</p>
-              </div>
-              
-              <div>
-                <h4 className="text-sm font-semibold text-purple-400 mb-2">Description:</h4>
-                <p className="text-gray-300 leading-relaxed">{project.description}</p>
-              </div>
-            </motion.div>
+          {earlierProjects.map((project, index) => (
+            <ProjectCard key={project.name} project={project} index={index} />
           ))}
         </div>
       </motion.div>
     </section>
   )
 }
-

@@ -42,11 +42,11 @@ export default function Contact() {
                 whileHover={{ x: 5 }}
               >
                 <FaPhone className="text-blue-400" />
-                <span>+8801718420714</span>
+                <span>+880 1718 420714 (WhatsApp)</span>
               </motion.a>
               <div className="flex items-start space-x-3 text-gray-300">
                 <FaMapMarkerAlt className="text-blue-400 mt-1" />
-                <span>44, Ershadullah Road, Shonir Akhra, Dhaka-1236</span>
+                <span>Dhaka, Bangladesh</span>
               </div>
             </div>
           </motion.div>

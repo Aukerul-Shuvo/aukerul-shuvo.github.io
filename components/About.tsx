@@ -16,26 +16,24 @@ export default function About() {
         </h2>
         <div className="max-w-3xl mx-auto">
           <p className="text-lg text-gray-300 leading-relaxed mb-4">
-            I am a <span className="text-blue-400 font-semibold">Senior Software Engineer</span> specializing in{' '}
-            <span className="text-blue-400 font-semibold">Machine Learning and Artificial Intelligence</span> with extensive 
-            experience in designing and implementing AI-powered solutions. Currently working at{' '}
-            <span className="text-purple-400 font-semibold">IQVIA</span>, I specialize in GenAI, 
-            Large Language Models (LLMs) and multi-agentic orchestration systems.
+            I am an <span className="text-blue-400 font-semibold">AI/ML engineer</span> with 5+ years of
+            experience in GenAI, LLM agents and production ML. I work as a Senior AI/ML Engineer (SDE 3) at{' '}
+            <span className="text-purple-400 font-semibold">IQVIA</span>, where I build multi-agent systems,
+            data agents and RAG, and run them in production on AWS.
           </p>
           <p className="text-lg text-gray-300 leading-relaxed mb-4">
-            My expertise spans across fine-tuning and deploying Foundation Models, 
-            building AI assistants and leading cross-functional teams to deliver innovative products. 
-            I have a strong background in machine learning, deep learning, and cloud platforms.
+            Recent projects include a real-time voice AI that runs about 8,000 sessions a month, and a fleet of
+            Claude Code agents that I am moving from Mac minis to Kubernetes. Before IQVIA I spent two and a half years
+            at Brain Station 23, where I went from trainee to Software Engineer-2 and led AI/ML projects.
           </p>
           <p className="text-lg text-gray-300 leading-relaxed">
-            With a Master's degree in Computer Science & Engineering from{' '}
-            <span className="text-blue-400">Rajshahi University of Engineering & Technology</span>, 
-            I combine academic excellence with practical industry experience to solve complex 
-            business challenges through AI and machine learning.
+            I am doing an M.Sc in Computer Science and Engineering at{' '}
+            <span className="text-blue-400">Rajshahi University of Engineering & Technology</span>. My coursework
+            is done, and a paper from my thesis work on LLMs and knowledge graphs was accepted at NORA 2026, a
+            workshop at AACL-IJCNLP 2026.
           </p>
         </div>
       </motion.div>
     </section>
   )
 }
-

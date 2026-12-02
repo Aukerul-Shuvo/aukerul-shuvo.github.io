@@ -10,6 +10,8 @@ const navItems = [
   { name: 'Skills', href: '#skills' },
   { name: 'Experience', href: '#experience' },
   { name: 'Projects', href: '#projects' },
+  { name: 'Publications', href: '#publications' },
+  { name: 'Education', href: '#education' },
   { name: 'Contact', href: '#contact' },
 ]
 
@@ -61,6 +63,7 @@ export default function Navigation() {
 
           <button
             className="md:hidden text-gray-300 hover:text-blue-400"
+            aria-label="Menu"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <HiX size={24} /> : <HiMenu size={24} />}

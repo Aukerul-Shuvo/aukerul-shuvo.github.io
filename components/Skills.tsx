@@ -4,28 +4,28 @@ import { motion } from 'framer-motion'
 
 const skillCategories = [
   {
-    title: 'Machine Learning Libraries',
-    skills: ['LangChain', 'LangGraph', 'TensorFlow', 'TensorFlow JS', 'PyTorch', 'Pandas', 'Numpy', 'Scikit-learn']
+    title: 'GenAI and Agents',
+    skills: ['LangGraph', 'LangChain', 'Claude Agent SDK', 'Claude Code', 'MCP', 'A2A', 'Amazon Bedrock', 'Bedrock AgentCore', 'Strands Agents', 'OpenAI', 'Azure OpenAI', 'RAG', 'GraphRAG', 'SLM fine-tuning']
   },
   {
-    title: 'Data Analytics Tools',
-    skills: ['Metabase', 'Alteryx']
+    title: 'Voice AI',
+    skills: ['OpenAI Realtime API', 'LiveKit', 'Amazon Transcribe', 'Amazon Polly']
   },
   {
-    title: 'Programming Languages',
-    skills: ['Python', 'JavaScript', 'C/C++']
+    title: 'Machine Learning',
+    skills: ['PyTorch', 'TensorFlow', 'scikit-learn', 'Hugging Face', 'XGBoost', 'YOLOv5', 'OpenCV', 'GANs']
   },
   {
-    title: 'Databases',
-    skills: ['MySQL', 'MongoDB']
+    title: 'Backend and Cloud',
+    skills: ['Python', 'TypeScript', 'FastAPI', 'Flask', 'Node.js', 'Docker', 'Kubernetes', 'AWS', 'Azure', 'GCP']
   },
   {
-    title: 'Web Frameworks',
-    skills: ['Flask', 'FastAPI', 'NodeJs']
+    title: 'Data',
+    skills: ['Neo4j', 'MySQL', 'PostgreSQL', 'MongoDB', 'pandas', 'NumPy']
   },
   {
-    title: 'Platforms',
-    skills: ['AWS', 'Git', 'Kaggle', 'GCP', 'Azure']
+    title: 'Languages',
+    skills: ['English (professional)', 'Bengali (native)']
   }
 ]
 
@@ -39,7 +39,7 @@ export default function Skills() {
         transition={{ duration: 0.6 }}
       >
         <h2 className="text-4xl font-bold mb-12 gradient-text text-center">
-          Software Skills
+          Skills
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
@@ -50,7 +50,7 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ scale: 1.05, y: -5 }}
+              whileHover={{ scale: 1.03, y: -5 }}
             >
               <h3 className="text-xl font-semibold text-blue-400 mb-4">
                 {category.title}
@@ -72,4 +72,3 @@ export default function Skills() {
     </section>
   )
 }
-

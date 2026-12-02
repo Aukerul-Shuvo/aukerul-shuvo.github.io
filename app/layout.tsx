@@ -5,8 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Md. Aukerul Moin Shuvo | Senior Software Engineer & ML Engineer',
-  description: 'Portfolio of Md. Aukerul Moin Shuvo - Senior Software Engineer and Machine Learning Engineer specializing in GenAI, LLMs, and AI solutions',
+  title: 'Md. Aukerul Moin Shuvo | Senior AI/ML Engineer',
+  description: 'Md. Aukerul Moin Shuvo, Senior AI/ML Engineer in Dhaka. LLM agents, RAG, voice AI and production ML on AWS.',
 }
 
 export default function RootLayout({

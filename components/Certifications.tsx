@@ -3,27 +3,44 @@
 import { motion } from 'framer-motion'
 import { FaCertificate } from 'react-icons/fa'
 
-const certifications = [
+const publications = [
   {
-    name: 'Alteryx Designer Core Certification',
-    issuer: 'Alteryx',
-    link: 'Credential Link'
+    authors: 'Md. Aukerul Moin Shuvo, Md. Nazrul Islam Mondal',
+    title: 'BD-AgriKG: A Knowledge Graph and Bilingual Text2Cypher Benchmark for Crop Suitability and Productivity in Bangladesh',
+    venue: 'NORA 2026, workshop at AACL-IJCNLP 2026 (to appear in the ACL Anthology)',
+    links: [{ label: 'Code', href: 'https://github.com/Aukerul-Shuvo/BD-AgriKG' }]
   },
   {
-    name: 'Generative Adversarial Networks(GANs) Specialization',
-    issuer: 'DeepLearning.AI',
-    link: 'Credential Link'
-  },
-  {
-    name: 'Deep Learning Specialization',
-    issuer: 'DeepLearning.AI',
-    link: 'Credential Link'
+    authors: 'Mohammad Wazed Ali, Asif bin Mustafa, Md. Aukerul Moin Shuvo, Bernhard Sick',
+    title: 'Location based Probabilistic Load Forecasting of EV Charging Sites: Deep Transfer Learning with Multi-Quantile Temporal Convolutional Network',
+    venue: 'ARCS 2025',
+    links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2409.11862' }]
   }
 ]
 
+const certifications = [
+  { name: 'Deep Learning Specialization', issuer: 'DeepLearning.AI' },
+  { name: 'Generative Adversarial Networks (GANs) Specialization', issuer: 'DeepLearning.AI' }
+]
+
+function Authors({ authors }: { authors: string }) {
+  const me = 'Md. Aukerul Moin Shuvo'
+  const parts = authors.split(me)
+  return (
+    <p className="text-gray-400 text-sm mb-2">
+      {parts.map((part, i) => (
+        <span key={i}>
+          {part}
+          {i < parts.length - 1 && <span className="text-gray-200 font-semibold">{me}</span>}
+        </span>
+      ))}
+    </p>
+  )
+}
+
 export default function Certifications() {
   return (
-    <section id="certifications" className="section-container bg-gray-800/30">
+    <section id="publications" className="section-container bg-gray-800/30">
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -31,56 +48,60 @@ export default function Certifications() {
         transition={{ duration: 0.6 }}
       >
         <h2 className="text-4xl font-bold mb-12 gradient-text text-center">
-          Certifications
+          Publications
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {certifications.map((cert, index) => (
+        <div className="space-y-6 max-w-4xl mx-auto">
+          {publications.map((pub, index) => (
             <motion.div
-              key={index}
-              className="card text-center"
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              key={pub.title}
+              className="card"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1, duration: 0.5 }}
-              whileHover={{ scale: 1.05, y: -5 }}
+              transition={{ delay: index * 0.15, duration: 0.5 }}
             >
-              <FaCertificate className="text-4xl text-blue-400 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold text-blue-400 mb-2">
-                {cert.name}
-              </h3>
-              <p className="text-gray-400 mb-4">{cert.issuer}</p>
-              <a
-                href="#"
-                className="text-purple-400 hover:text-purple-300 text-sm transition-colors"
-              >
-                {cert.link} →
-              </a>
+              <h3 className="text-lg font-semibold text-blue-400 mb-2">{pub.title}</h3>
+              <Authors authors={pub.authors} />
+              <p className="text-purple-400 text-sm mb-3">{pub.venue}</p>
+              <div className="flex gap-4">
+                {pub.links.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-blue-300 hover:text-blue-200 underline underline-offset-4"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
             </motion.div>
           ))}
         </div>
-        
-        <motion.div
-          className="mt-12 max-w-3xl mx-auto card"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-        >
-          <h3 className="text-2xl font-semibold text-blue-400 mb-4">
-            Publication
-          </h3>
-          <h4 className="text-xl text-purple-400 mb-2">
-            Location based Probabilistic Load Forecasting of EV Charging Sites: Deep Transfer Learning with Multi-Quantile Temporal Convolutional Network
-          </h4>
-          <p className="text-gray-400">
-            <span className="font-semibold">Conference:</span> International Conference on Architecture of Computing Systems
-          </p>
-          <p className="text-gray-400">
-            <span className="font-semibold">Date:</span> April 2025
-          </p>
-        </motion.div>
+
+        <h2 id="certifications" className="text-3xl font-bold mt-16 mb-8 gradient-text text-center">
+          Certifications
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {certifications.map((cert, index) => (
+            <motion.div
+              key={cert.name}
+              className="card flex items-center gap-4"
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.1, duration: 0.5 }}
+            >
+              <FaCertificate className="text-3xl text-blue-400 shrink-0" />
+              <div>
+                <h3 className="text-base font-semibold text-blue-300">{cert.name}</h3>
+                <p className="text-gray-400 text-sm">{cert.issuer}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </motion.div>
     </section>
   )
 }
-

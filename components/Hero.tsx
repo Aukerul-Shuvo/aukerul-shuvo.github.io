@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { FaLinkedin, FaGithub, FaEnvelope, FaPhone } from 'react-icons/fa'
+import { FaLinkedin, FaGithub, FaEnvelope, FaFileDownload } from 'react-icons/fa'
 import { HiArrowDown } from 'react-icons/hi'
 import ToptalBadge from './ToptalBadge'
 
@@ -14,8 +14,8 @@ export default function Hero() {
                           linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px)`,
         backgroundSize: '50px 50px'
       }} />
-      
-      <div className="section-container relative z-10">
+
+      <div className="section-container relative z-10 pt-24 pb-28">
         <div className="text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -30,25 +30,34 @@ export default function Hero() {
             >
               <span className="gradient-text">Md. Aukerul Moin Shuvo</span>
             </motion.h1>
-            
+
             <motion.p
               className="text-2xl md:text-3xl text-gray-300 mb-4"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
             >
-              Senior Software Engineer
+              Senior AI/ML Engineer
             </motion.p>
-            
+
             <motion.p
-              className="text-xl md:text-2xl text-blue-400 mb-8"
+              className="text-lg md:text-xl text-blue-400 mb-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
             >
-              Machine Learning Engineer
+              LLM agents, voice AI and production ML
             </motion.p>
-            
+
+            <motion.p
+              className="text-gray-400 mb-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.65 }}
+            >
+              Dhaka, Bangladesh
+            </motion.p>
+
             <motion.div
               className="flex justify-center mb-8"
               initial={{ opacity: 0 }}
@@ -57,9 +66,9 @@ export default function Hero() {
             >
               <ToptalBadge />
             </motion.div>
-            
+
             <motion.div
-              className="flex justify-center space-x-6 mb-12"
+              className="flex justify-center items-center space-x-6 mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
@@ -68,6 +77,7 @@ export default function Hero() {
                 href="https://linkedin.com/in/aukerul-moin-shuvo"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="LinkedIn"
                 className="text-3xl text-gray-400 hover:text-blue-400 transition-colors"
                 whileHover={{ scale: 1.2, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
@@ -78,6 +88,7 @@ export default function Hero() {
                 href="https://github.com/aukerul-shuvo"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="GitHub"
                 className="text-3xl text-gray-400 hover:text-blue-400 transition-colors"
                 whileHover={{ scale: 1.2, rotate: -5 }}
                 whileTap={{ scale: 0.9 }}
@@ -86,6 +97,7 @@ export default function Hero() {
               </motion.a>
               <motion.a
                 href="mailto:aukerulmoin@gmail.com"
+                aria-label="Email"
                 className="text-3xl text-gray-400 hover:text-blue-400 transition-colors"
                 whileHover={{ scale: 1.2, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
@@ -93,26 +105,32 @@ export default function Hero() {
                 <FaEnvelope />
               </motion.a>
             </motion.div>
-            
+
             <motion.div
-              className="flex flex-col items-center space-y-2 text-gray-400"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1 }}
+              transition={{ delay: 0.9 }}
             >
-              <p>+8801718420714</p>
-              <p>44, Ershadullah Road, Shonir Akhra, Dhaka-1236</p>
+              <a
+                href="/CV_Md_Aukerul_Moin_Shuvo.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-blue-500/60 text-blue-300 hover:bg-blue-500/10 transition-colors"
+              >
+                <FaFileDownload />
+                <span>Download CV</span>
+              </a>
             </motion.div>
           </motion.div>
         </div>
-        
+
         <motion.div
-          className="absolute bottom-10 left-1/2 transform -translate-x-1/2"
+          className="absolute bottom-6 left-1/2 transform -translate-x-1/2"
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.2, repeat: Infinity, repeatType: 'reverse', duration: 1.5 }}
         >
-          <a href="#about" className="text-gray-400 hover:text-blue-400">
+          <a href="#about" aria-label="Scroll to About" className="text-gray-400 hover:text-blue-400">
             <HiArrowDown size={32} />
           </a>
         </motion.div>
@@ -120,4 +138,3 @@ export default function Hero() {
     </section>
   )
 }
-
