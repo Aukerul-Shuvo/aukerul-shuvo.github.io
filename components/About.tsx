@@ -29,7 +29,7 @@ export default function About() {
           <p className="text-lg text-gray-300 leading-relaxed">
             I am doing an M.Sc in Computer Science and Engineering at{' '}
             <span className="text-blue-400">Rajshahi University of Engineering & Technology</span>. My coursework
-            is done, and a paper from my thesis work on LLMs and knowledge graphs was accepted at NORA 2026, a
+            is done, and a paper from my thesis work on LLMs and knowledge graphs was published at NORA 2026, a
             workshop at AACL-IJCNLP 2026.
           </p>
         </div>

@@ -29,6 +29,7 @@ const recentProjects: Project[] = [
       'Leading the move of a tax-prep Claude Code agent fleet from Mac minis to Kubernetes.',
       'Built the worker image, graceful shutdown, job-claim filters and pod failover for the fleet.',
       'Ran the qualifier, preparer and reviewer agents end to end from containers against production.',
+      'Led the design of custom pipelines that parse tax documents and forms securely and accurately.',
       'Set up a Claude Agent SDK server with custom skills, tools and a Google Drive MCP server.',
       'Audited an LLM agent system for prompt injection and data-integrity risks, and reported 56 issues.'
     ]
@@ -49,7 +50,7 @@ const recentProjects: Project[] = [
     points: [
       'Built a knowledge graph of crop suitability and productivity from 5 government data sources for all 64 districts of Bangladesh.',
       'Wrote a 460-question English and Bangla Text2Cypher benchmark and evaluated 7 LLMs on it.',
-      'Accepted at NORA 2026, a workshop at AACL-IJCNLP 2026.'
+      'Published at NORA 2026, a workshop at AACL-IJCNLP 2026 (ACL Anthology 2026.nora-1.6).'
     ],
     link: 'https://github.com/Aukerul-Shuvo/BD-AgriKG'
   }

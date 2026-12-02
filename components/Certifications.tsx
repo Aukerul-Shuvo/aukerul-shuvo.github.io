@@ -7,8 +7,8 @@ const publications = [
   {
     authors: 'Md. Aukerul Moin Shuvo, Md. Nazrul Islam Mondal',
     title: 'BD-AgriKG: A Knowledge Graph and Bilingual Text2Cypher Benchmark for Crop Suitability and Productivity in Bangladesh',
-    venue: 'NORA 2026, workshop at AACL-IJCNLP 2026 (to appear in the ACL Anthology)',
-    links: [{ label: 'Code', href: 'https://github.com/Aukerul-Shuvo/BD-AgriKG' }]
+    venue: 'NORA 2026, workshop at AACL-IJCNLP 2026',
+    links: [{ label: 'ACL Anthology', href: 'https://aclanthology.org/2026.nora-1.6/' }, { label: 'Code', href: 'https://github.com/Aukerul-Shuvo/BD-AgriKG' }]
   },
   {
     authors: 'Mohammad Wazed Ali, Asif bin Mustafa, Md. Aukerul Moin Shuvo, Bernhard Sick',
